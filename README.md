@@ -1,69 +1,102 @@
-# 🚀 AllInOneFlow
+<div align="center">
 
-### Akıllı Video Üretim ve Otomasyon Stüdyosu
+<img src="docs/logo-allinoneflow.svg" alt="AllinOneFlow" width="120" />
 
-**Araştırmadan gerçek medya içeriklerine, senaryodan final videoya kadar tüm süreç tek bir yerde.**
+# AllinOneFlow
 
-AllInOneFlow, farklı çevrimiçi medya kaynaklarından veri, fotoğraf ve video içerikleri araştırmak, toplamak, analiz etmek ve bunları profesyonel video projelerine dönüştürmek için geliştirilmiş kapsamlı bir Windows masaüstü uygulamasıdır.
+### The fully free, local-first AI voice studio
 
-Uygulama içerisinde bulunan yapay zekâ destekli Agent sistemi, video üretim sürecinin farklı aşamalarında araştırma, içerik analizi, medya eşleştirme ve iş akışı yönetimine yardımcı olur.
+Clone, design, dub, dictate, transcribe and narrate — on your own computer.
+No account, no subscription, no usage limits, no paid Pro tier. **AGPL-3.0.**
 
-AllInOneFlow, sıfırdan yapay zekâ ile video görüntüsü üretmeye odaklanmaz. Gerçek stok medya içeriklerini ve farklı kaynaklardan elde edilen materyalleri kullanarak video üretimini otomatikleştirmeyi hedefler.
+</div>
 
-## 🎬 Temel Özellikler
+---
 
-- 🔎 **Çok Kaynaklı Araştırma:** Farklı çevrimiçi bilgi ve medya kaynaklarından veri toplama.
-- 🎞️ **Stok Medya Keşfi:** Konuya uygun gerçek video ve fotoğraf içeriklerini bulma.
-- 🤖 **AI Agent Sistemi:** Araştırma, analiz, medya eşleştirme ve üretim süreçlerine yardımcı olan akıllı ajan altyapısı.
-- 🧠 **Akıllı Medya Eşleştirme:** Senaryo ve sahnelere uygun medya içeriklerini belirleme.
-- ✍️ **Senaryo Yönetimi:** Video metinlerini hazırlama ve düzenleme.
-- 🎙️ **Seslendirme:** Metin tabanlı seslendirme iş akışları.
-- 💬 **Otomatik Altyazı:** Altyazı oluşturma ve senkronizasyon.
-- 🎬 **Storyboard:** Sahne bazlı video planlama.
-- ⏱️ **Timeline:** Medya dosyalarını ve sahneleri zaman çizelgesinde düzenleme.
-- ⚡ **FFmpeg Video İşleme:** Medya dosyalarını birleştirme, düzenleme ve video render işlemleri.
-- ✅ **Kalite Kontrol:** Üretim çıktılarının ve medya eşleşmelerinin kontrolü.
+AllinOneFlow is a community fork of [VoiceStudio](https://github.com/VoiceStudio-Labs/VoiceStudio)
+(originally created by Palash Debnath and contributors, AGPL-3.0). It keeps the
+complete local voice studio and removes every paid upsell and account wall:
 
-## 🌍 Medya ve Araştırma Altyapısı
+- **100% free and unlimited.** Every feature in the app is free. There is no Pro
+  page, no license key, no plan badge, no account requirement and no usage meter.
+- **Local-first and private.** Models, voices, projects and transcripts stay on
+  your machine. The upstream cloud account/sync backend is off by default.
+- **Faster by default.** The default performance profile is **Fast** (lower
+  latency). You can switch to Balanced, Quality or Max at any time in Settings.
+- **New identity.** Name, app id, window title, packaging names, UI strings and
+  translations are rebranded to AllinOneFlow.
 
-AllInOneFlow'un temel yaklaşımı, farklı kaynaklardan gerçek medya içeriklerine erişerek video üretiminde kullanılabilecek materyalleri bir araya getirmektir.
+## Features
 
-Medya keşfi ve araştırma altyapısında kullanılabilen kaynaklar arasında:
+| Area | What it does |
+| --- | --- |
+| Voice cloning | Turn a clean reference recording into speech in that voice (zero-shot, no training) |
+| Voice design | Describe a voice in words and generate it |
+| Video dubbing | Translate and dub audio or video, timed to the original |
+| Avatar | One photo + text or speech → lip-synced talking-head video (picks its runtime per machine) |
+| Dictation & transcription | Floating dictation widget and local speech-to-text |
+| Narrate & batch | Stories, audiobooks and queued jobs |
+| Music & SFX | Local music and sound-effect generation |
+| Local API & MCP | OpenAI-compatible local API on `127.0.0.1:3900`, MCP server, recipes and watch folders |
 
-- Wikimedia Commons
-- Internet Archive
-- Openverse
-- NASA
-- Diğer desteklenen stok medya ve araştırma kaynakları
+Engines (TTS, ASR, translation) are open models installed on demand from the
+Model Manager. Each model keeps its own license — check it before commercial use.
+The default bundled OmniVoice weights are **CC-BY-NC (non-commercial)**.
 
-Kaynakların kullanılabilirliği, erişim koşulları ve lisans bilgileri ilgili içerik bazında değerlendirilir.
+## Quick start (from source)
 
-## 🎯 Kullanım Alanları
+Requirements: Node.js 22+, [Bun](https://bun.sh) 1.4+, Python 3.11+,
+[uv](https://docs.astral.sh/uv/), and git.
 
-- YouTube belgesel üretimi
-- YouTube Shorts
-- Instagram Reels
-- TikTok videoları
-- Eğitim ve bilgilendirme videoları
-- Tarih ve bilim içerikleri
-- Araştırma odaklı video projeleri
-- Otomatik video üretim iş akışları
+```sh
+git clone https://github.com/Josef1510/AllinOneFlow.git
+cd AllinOneFlow
+bun install
+bun run dev
+```
 
-## 🖥️ Platform
+`bun run dev` installs the Python backend dependencies on first run and opens
+the desktop app. Useful commands:
 
-Windows Masaüstü Uygulaması
+```sh
+bun run --cwd electron typecheck   # TypeScript check
+bun run --cwd electron build       # build Electron main/preload/renderer
+bun run --cwd electron build:web   # build the web UI
+bun run --cwd electron test        # unit tests + locale checks
+```
 
-## 🚀 Projenin Vizyonu
+## Migrating from VoiceStudio
 
-AllInOneFlow, video üretiminin araştırma, medya keşfi, içerik planlama, seslendirme, düzenleme ve render aşamalarını tek bir akıllı çalışma ortamında birleştirmeyi amaçlar.
+- Your existing data folder (`omnivoice_data/`) and `OMNIVOICE_*` / `VOICESTUDIO_*`
+  environment variables are kept as compatibility names, so local projects and
+  scripts keep working.
+- The app id changed to `com.allinoneflow.desktop`; on Windows/macOS/Linux the
+  new build installs as **AllinOneFlow** and does not overwrite VoiceStudio.
+- Voice cloning: use only voices you have permission to clone.
 
-**Gerçek Medya. Akıllı Agent. Otomatik Video Üretimi.**
+## License and attribution
 
-## ⭐ Projeyi Destekleyin
+AllinOneFlow is free software under the **GNU Affero General Public License v3
+(AGPL-3.0-only)**. See [LICENSE](LICENSE), [LICENSE-NOTICE.md](LICENSE-NOTICE.md)
+and [MODIFICATIONS.md](MODIFICATIONS.md).
 
-AllInOneFlow'u faydalı buluyorsanız GitHub üzerinden yıldız vererek projeye destek olabilirsiniz.
+- Original project: VoiceStudio, Copyright 2024-present Palash Debnath and
+  VoiceStudio contributors (AGPL-3.0-only).
+- This fork keeps the same license and publishes its full source.
+- Model weights, voices, datasets and third-party dependencies are **not**
+  covered by the AGPL license; each keeps its own terms.
+- The bundled `omnivoice/` Python package remains Apache-2.0 by its upstream authors.
+- Electron components adapted from T3 Code keep their MIT notice
+  (`electron/T3CODE-LICENSE.txt`).
 
-Geri bildirimleriniz, önerileriniz ve katkılarınız projenin gelişmesine yardımcı olur.
-<img width="1356" height="894" alt="Ekran görüntüsü 2026-12-13 155444" src="https://github.com/user-attachments/assets/c3d4e9b3-bcc8-4730-a8b4-d46c41a69b16" />
-<img width="1354" height="895" alt="Ekran görüntüsü 2026-12-13 155419" src="https://github.com/user-attachments/assets/9ef48362-c1ea-467e-b814-d9d6ba006aaa" />
-<img width="1356" height="893" alt="Ekran görüntüsü 2026-12-13 155402" src="https://github.com/user-attachments/assets/24975046-7bf0-4d4e-be4b-b2c66ae339d2" />
+Türkçe açıklama ve kurulum için: [README.tr.md](README.tr.md) ve [KURULUM.md](KURULUM.md)
+
+Windows'ta çift tıklayarak başlatmak için: `BASLAT.cmd` · macOS/Linux: `sh start.sh`
+
+## Repository links
+
+The links in this fork use the placeholder organization
+`github.com/allinoneflow`. If you publish this fork under another account or
+name, update `electron/src/shared/utils/contactLinks.js`, `package.json`,
+`electron/package.json`, `electron/electron-builder.config.mjs` and the URLs
+listed in [MODIFICATIONS.md](MODIFICATIONS.md).

@@ -1,0 +1,63 @@
+name: Upstream VoiceStudio sync check
+
+# Runs weekly (Monday 06:00 UTC) and on demand.
+# When debpalash/VoiceStudio publishes a release newer than
+# .github/upstream-version, this workflow opens ONE tracking issue with the
+# release link and the merge checklist. It never edits code or publishes a
+# release by itself.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check upstream release and open a tracking issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          UPSTREAM="debpalash/VoiceStudio"
+          BASELINE="$(tr -d '[:space:]' < .github/upstream-version)"
+          latest="$(gh api "repos/${UPSTREAM}/releases/latest" --jq '.tag_name' 2>/dev/null || true)"
+          if [ -z "${latest}" ]; then
+            latest="$(gh api "repos/${UPSTREAM}/tags?per_page=1" --jq '.[0].name' 2>/dev/null || true)"
+          fi
+          if [ -z "${latest}" ]; then
+            echo "::warning::Could not read an upstream release or tag."
+            exit 0
+          fi
+          echo "Upstream latest: ${latest} | baseline: ${BASELINE}"
+          if [ "${latest}" = "${BASELINE}" ]; then
+            echo "No new upstream release."
+            exit 0
+          fi
+          gh label create upstream-sync --color 1d76db --description "New VoiceStudio upstream release" >/dev/null 2>&1 || true
+          existing="$(gh issue list --state open --label upstream-sync --search "in:title ${latest}" --json number --jq 'length')"
+          if [ "${existing}" != "0" ]; then
+            echo "Tracking issue for ${latest} is already open."
+            exit 0
+          fi
+          {
+            echo "Upstream **VoiceStudio** published **${latest}**."
+            echo
+            echo "- Release notes: https://github.com/${UPSTREAM}/releases/tag/${latest}"
+            echo "- Compare: https://github.com/${UPSTREAM}/compare/${BASELINE}...${latest}"
+            echo "- Source archive: https://github.com/${UPSTREAM}/archive/refs/tags/${latest}.tar.gz"
+            echo
+            echo "## Yapilacaklar"
+            echo "- [ ] Upstream degisikliklerini incele (motorlar, duzeltmeler, yeni ozellikler)"
+            echo "- [ ] Degisiklikleri AllinOneFlow'a uygula; marka donusumu icin MODIFICATIONS.md listesine bak"
+            echo "- [ ] \`bun run --cwd electron locale:check\`, \`typecheck\`, \`build\` ve backend testlerini calistir"
+            echo "- [ ] \`.github/upstream-version\` dosyasini ${latest} yap"
+            echo "- [ ] Surum etiketi (vX.Y.Z) at; release workflow paketi derler ve yayinlar"
+          } > /tmp/upstream-issue-body.md
+          gh issue create --title "Upstream VoiceStudio ${latest} available" --label upstream-sync --body-file /tmp/upstream-issue-body.md
