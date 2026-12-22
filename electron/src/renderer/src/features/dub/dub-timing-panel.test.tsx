@@ -10,6 +10,7 @@ vi.mock('./dub-session', async (importOriginal) => ({
   setDubFitOptions: store.fit,
 }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+vi.mock('@/features/clone/preset-voice-picker', () => ({ PresetVoicePicker: () => null }));
 
 afterEach(() => {
   cleanup();

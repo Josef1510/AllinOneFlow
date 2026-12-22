@@ -5,6 +5,7 @@ import { WorkspaceHeader } from '@/components/app-shell/workspace-header';
 import { Button } from '@/components/ui/button';
 import { ApiError, apiFetch, apiJson, describeError } from '@/lib/api/client';
 import { saveLocalFile } from '@/lib/local-export';
+import { createObjectUrl, revokeObjectUrl } from '@/lib/audio/object-url';
 
 type Variant = 'coreml' | 'cuda' | 'directml' | 'cpu';
 type Speed = 'realtime' | 'gpu' | 'slow';
@@ -143,7 +144,7 @@ export function AvatarPage() {
         const response = await apiFetch(job.video_url!);
         const blob = await response.blob();
         setVideoBlob(blob);
-        setVideoUrl(URL.createObjectURL(blob));
+        setVideoUrl(createObjectUrl(blob) ?? '');
       } catch (err) {
         setActionError(describeError(err));
       }
@@ -152,7 +153,7 @@ export function AvatarPage() {
 
   useEffect(() => {
     return () => {
-      if (videoUrl) URL.revokeObjectURL(videoUrl);
+      revokeObjectUrl(videoUrl);
     };
   }, [videoUrl]);
 

@@ -127,6 +127,7 @@ it('orders the compact rail: make, then projects, then tools and automation', ()
     'nav.stories',
     'nav.music',
     'nav.dub',
+    'avatar.title',
     'nav.transcribe',
     'projects.title',
     'tools.title',
