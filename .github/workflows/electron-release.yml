@@ -329,7 +329,7 @@ jobs:
       # Nonpublishing fork rehearsals may intentionally package the canonical
       # feed. The canonical rehearsal still exercises the same package guard.
       - name: Require packaged update URLs to match the release repository
-        if: inputs.publish == true || (inputs.rehearsal == true && github.repository == 'debpalash/VoiceStudio')
+        if: inputs.publish == true || (inputs.rehearsal == true && github.repository == 'Josef1510/AllinOneFlow')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -353,7 +353,7 @@ jobs:
           name: signpath-unsigned-${{ matrix.platform }}-${{ matrix.arch }}
           retention-days: ${{ inputs.rehearsal && 3 || 7 }}
           if-no-files-found: error
-          path: electron/release/VoiceStudio-*.exe
+          path: electron/release/AllinOneFlow-*.exe
       - name: Sign the Windows installer with SignPath
         if: env.SIGNPATH_ENABLED == 'true'
         timeout-minutes: 70
@@ -394,7 +394,7 @@ jobs:
             echo "Explicit unsigned macOS publication: no Developer ID is configured"
             exit 0
           fi
-          APP=$(find electron/release -maxdepth 2 -name VoiceStudio.app -type d -print -quit)
+          APP=$(find electron/release -maxdepth 2 -name AllinOneFlow.app -type d -print -quit)
           test -n "$APP"
           codesign --verify --deep --strict "$APP"
           spctl --assess --type execute --verbose=2 "$APP"
@@ -403,7 +403,7 @@ jobs:
         if: inputs.publish == true && inputs.allow_unsigned != true && matrix.platform == 'win32'
         shell: pwsh
         run: |
-          $installers = @(Get-ChildItem electron/release/VoiceStudio-*.exe)
+          $installers = @(Get-ChildItem electron/release/AllinOneFlow-*.exe)
           if ($installers.Count -eq 0) { throw "No installer to verify" }
           foreach ($installer in $installers) {
             $signature = Get-AuthenticodeSignature $installer.FullName
@@ -416,8 +416,8 @@ jobs:
         env:
           HAS_CREDENTIALS: ${{ secrets.ELECTRON_MACOS_CSC_LINK != '' }}
         run: |
-          APP=$(find electron/release -maxdepth 2 -name VoiceStudio.app -type d -print -quit)
-          test -n "$APP" || { echo "No VoiceStudio.app to verify"; exit 1; }
+          APP=$(find electron/release -maxdepth 2 -name AllinOneFlow.app -type d -print -quit)
+          test -n "$APP" || { echo "No AllinOneFlow.app to verify"; exit 1; }
           # An invalid bundle signature makes browser downloads open as "damaged".
           codesign --verify --deep --strict "$APP" || { echo "macOS bundle signature is invalid"; exit 1; }
           # stapler validate reaches Apple over the network; retry so a dropped
@@ -459,7 +459,7 @@ jobs:
           HAS_CREDENTIALS: ${{ secrets.ELECTRON_WINDOWS_CSC_LINK != '' || env.SIGNPATH_ENABLED == 'true' }}
           TEST_SIGNED: ${{ env.REHEARSAL == 'true' && env.SIGNPATH_ENABLED == 'true' && env.SIGNPATH_POLICY == 'test-signing' }}
         run: |
-          $installers = @(Get-ChildItem electron/release/VoiceStudio-*.exe)
+          $installers = @(Get-ChildItem electron/release/AllinOneFlow-*.exe)
           if ($installers.Count -eq 0) { throw "No installer to verify" }
           # A rehearsal's test certificate chains to no trusted root. Accept that
           # one failure only: the signature must be intact (no HashMismatch) and
@@ -507,7 +507,7 @@ jobs:
         working-directory: electron
         run: |
           if [ "$RUNNER_OS" = Linux ]; then
-            for image in release/VoiceStudio-*-linux-x64.AppImage; do
+            for image in release/AllinOneFlow-*-linux-x64.AppImage; do
               VOICESTUDIO_PACKAGED_EXE="electron/$image" xvfb-run -a node tests/packaged-smoke.mjs --setup
             done
           else
@@ -520,7 +520,7 @@ jobs:
           retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
           if-no-files-found: error
           path: |
-            electron/release/VoiceStudio-*
+            electron/release/AllinOneFlow-*
             electron/release/electron-*.yml
             electron/release/store-artifact-manifest-*.json
 
@@ -577,11 +577,13 @@ jobs:
       # matches a single artifact extracts it without the artifact-name folder,
       # which would lose the surviving app when the other phone leg fails.
       - name: Download the Android build
+        if: inputs.phones_later != true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: VoiceStudio-android-release
           path: phone-assets/VoiceStudio-android-release
       - name: Download the iPhone build
+        if: inputs.phones_later != true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: VoiceStudio-ios-unsigned
@@ -611,7 +613,7 @@ jobs:
       - name: Preserve the final Tauri updater feeds
         # Archived Tauri clients read `latest/download`, which never serves a
         # prerelease, so only Stable releases carry the sunset feeds.
-        if: env.CHANNEL == 'stable'
+        if: env.CHANNEL == 'stable' && env.SUNSET_TAG != ''
         run: |
           test "$SUNSET_TAG" = "v0.5.3" || { echo "TAURI_SUNSET_TAG must be v0.5.3 before releasing"; exit 1; }
           # A repository without the v0.5.3 release has no Tauri clients reading
@@ -701,7 +703,7 @@ jobs:
           PRERELEASE=false
           if [ "$CHANNEL" = beta ]; then PRERELEASE=true; fi
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --verify-tag --draft --prerelease="$PRERELEASE" --title "$TAG — VoiceStudio" --notes-file release-assets/RELEASE_NOTES.md
+            gh release create "$TAG" --verify-tag --draft --prerelease="$PRERELEASE" --title "$TAG — AllinOneFlow" --notes-file release-assets/RELEASE_NOTES.md
           fi
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true || { echo "Refusing to replace a published release"; exit 1; }
           gh release edit "$TAG" --prerelease="$PRERELEASE" --notes-file release-assets/RELEASE_NOTES.md
@@ -735,62 +737,3 @@ jobs:
             echo "::error::Stable $TAG is not the latest release (latest is $latest)"
             exit 1
           fi
-      # GITHUB_TOKEN publication does not emit another workflow's release event.
-      - name: Update the Android repository after stable publication
-        if: github.event_name == 'workflow_dispatch' && inputs.publish == true && inputs.rehearsal != true && inputs.phones_later != true
-        run: |
-          # Rehearsals never publish (tests/test_release_rehearsal.py).
-          if [ "$REHEARSAL" != false ]; then echo "::error::A rehearsal run reached a publishing step"; exit 1; fi
-          if [ "$CHANNEL" = stable ]; then
-            gh workflow run android-repository.yml --ref main
-          fi
-      - name: Submit the published Windows release to Microsoft Store
-        if: ${{ env.CHANNEL == 'stable' && !cancelled() && steps.publish_release.outcome == 'success' && github.event_name == 'workflow_dispatch' && inputs.publish == true && inputs.rehearsal != true }}
-        run: |
-          if [ "$REHEARSAL" != false ]; then echo "::error::A rehearsal run reached a publishing step"; exit 1; fi
-          gh workflow run windows-store-msix.yml --ref main -f release_tag="$TAG" -f submit=true
-      # Homebrew users run `brew upgrade`; the cask lives in debpalash/homebrew-tap (#4743).
-      - name: Point the Homebrew cask at the stable release
-        if: ${{ env.CHANNEL == 'stable' && !cancelled() && steps.publish_release.outcome == 'success' && github.event_name == 'workflow_dispatch' && inputs.publish == true && inputs.rehearsal != true }}
-        run: |
-          if [ "$REHEARSAL" != false ]; then echo "::error::A rehearsal run reached a publishing step"; exit 1; fi
-          gh workflow run homebrew-tap.yml --ref main -f release_tag="$TAG"
-      # Owner decisions 2026-12-11: every published release uploads to the stores
-      # from main on the release tag. A Stable release is also published: the Mac and
-      # iPhone builds are submitted for App Store review (released when approved) and
-      # Android goes to the Play production track. Internal-only TestFlight builds
-      # cannot be submitted to the App Store, so Stable iPhone uploads use `external`. Betas stay on TestFlight and Play
-      # internal testing (docs/RELEASING.md → Store uploads). A Stable release also
-      # builds the Snap from its tag and releases it to candidate and stable.
-      - name: Publish the release to the App Store, Google Play and Snap Store
-        if: ${{ !cancelled() && steps.publish_release.outcome == 'success' && github.event_name == 'workflow_dispatch' && inputs.publish == true && inputs.rehearsal != true }}
-        run: |
-          if [ "$REHEARSAL" != false ]; then echo "::error::A rehearsal run reached a publishing step"; exit 1; fi
-          # Dispatch every store even if one dispatch fails; a published release
-          # cannot rerun this job, so report all failures at the end instead.
-          if [[ "$TAG" == *-beta.* ]]; then submit=false; track=internal; audience=internal; else submit=true; track=production; audience=external; fi
-          failed=()
-          gh workflow run mac-app-store.yml --ref main -f release_tag="$TAG" -f testflight=true -f submit_for_review="$submit" || failed+=(mac-app-store)
-          gh workflow run ios-testflight.yml --ref main -f release_tag="$TAG" -f audience="$audience" -f submit_for_review="$submit" || failed+=(ios-testflight)
-          gh workflow run android-play-internal.yml --ref main -f release_tag="$TAG" -f status=completed -f track="$track" || failed+=(android-play-internal)
-          # Like the others, the Snap runs main's workflow on the tag, so older tags
-          # still publish; betas get no Snap (stable-only track).
-          if [ "$submit" = true ]; then
-            gh workflow run snap-store.yml --ref main -f release_tag="$TAG" -f upload=true -f stable=true || failed+=(snap-store)
-          fi
-          if [ "${#failed[@]}" -gt 0 ]; then
-            echo "::error::Could not dispatch ${failed[*]}; dispatch them by hand from main with release_tag=$TAG"
-            exit 1
-          fi
-      # docker.yml publishes release images on `release: published`, which a
-      # GITHUB_TOKEN publish cannot trigger; dispatch its release backfill path.
-      # Only Stable moves `:stable`; a beta gets `:beta` and its exact tag.
-      - name: Publish release container images
-        if: ${{ !cancelled() && steps.publish_release.outcome == 'success' && github.event_name == 'workflow_dispatch' && inputs.publish == true && inputs.rehearsal != true }}
-        run: |
-          # Rehearsals never publish (tests/test_release_rehearsal.py).
-          if [ "$REHEARSAL" != false ]; then echo "::error::A rehearsal run reached a publishing step"; exit 1; fi
-          PROMOTE=false
-          if [ "$CHANNEL" = stable ]; then PROMOTE=true; fi
-          gh workflow run docker.yml --ref main \
-            -f backfill_release=true -f release_ref="$TAG" -f promote_stable="$PROMOTE"

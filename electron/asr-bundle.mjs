@@ -11,8 +11,15 @@ export function packageSpeechWorker(context) {
   const options = [];
   if (platform === 'darwin' || platform === 'mas') {
     options.push('-DCMAKE_OSX_ARCHITECTURES=' + (arch === 'x64' ? 'x86_64' : arch));
+    // ggml otherwise probes the host CPU (-mcpu=native), which Apple clang
+    // rejects when an Intel runner cross-compiles the arm64 helper.
+    if (arch === 'arm64') {
+      options.push('-DGGML_NATIVE=OFF', '-DGGML_CPU_ARM_ARCH=armv8.2-a+fp16+dotprod+i8mm');
+    }
   } else if (platform === 'win32') {
     options.push('-A', arch === 'arm64' ? 'ARM64' : 'x64');
+    // MSVC on ARM only builds ggml with its native feature set enabled.
+    if (arch === 'arm64') options.push('-DGGML_NATIVE=ON');
   }
   const cmake = (...args) => execFileSync('cmake', args, { stdio: 'inherit' });
   cmake(
