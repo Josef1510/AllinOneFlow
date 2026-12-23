@@ -63,7 +63,7 @@ jobs:
     # linux-x86_64 is pinned to Jammy (glibc 2.35, the Snap base and the
     # Linux package runner). `ubuntu-latest` moved to 26.04, whose glibc 2.43
     # left the bundled binary unable to start on Ubuntu 24.04 (#4780).
-    runs-on: ${{ fromJSON('{"linux-x86_64":"ubuntu-22.04","linux-aarch64":"ubuntu-24.04-arm","windows-x86_64":"windows-latest","darwin-arm64":"macos-15"}')[matrix.platform] }}
+    runs-on: ${{ fromJSON('{"linux-x86_64":"ubuntu-22.04","linux-aarch64":"ubuntu-24.04-arm","windows-x86_64":"windows-latest","darwin-arm64":"macos-15-intel"}')[matrix.platform] }}
     # linux-aarch64 (Apple Silicon under Asahi Linux) is experimental: the
     # Vulkan (Honeykrisp GPU) build path is new and the hosted arm64 runner has
     # no GPU — it validates that the binary builds; on-host Vulkan acceleration
