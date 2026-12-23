@@ -6,7 +6,8 @@
   "homepage": "https://github.com/Josef1510/AllinOneFlow",
   "license": "AGPL-3.0-only",
   "author": {
-    "name": "AllinOneFlow contributors"
+    "name": "AllinOneFlow contributors",
+    "email": "hi@voicestudio.sh"
   },
   "type": "module",
   "main": "./out/main/index.js",
