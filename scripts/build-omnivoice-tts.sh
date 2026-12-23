@@ -225,7 +225,10 @@ case "$PLATFORM" in
     darwin-arm64)
         # Apple Silicon — try Metal (no published buildmetal.sh; we
         # invoke the GGML flag directly per Pitfall 1 / A1).
-        if cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_METAL=ON -DCMAKE_OSX_ARCHITECTURES=arm64; then
+        # GGML_NATIVE=OFF and an explicit ARM arch let an Intel macOS host
+        # (macos-15-intel) cross-compile the arm64 runtime; without them ggml
+        # picks -mcpu=native, which Apple clang rejects on a cross build.
+        if cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_METAL=ON -DCMAKE_OSX_ARCHITECTURES=arm64 -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8.2-a+fp16+dotprod+i8mm; then
             if cmake --build build --config Release -j "$BUILD_JOBS"; then
                 cp -v build/omnivoice-tts "$BIN_DIR/$OUT_NAME"
                 copy_server
