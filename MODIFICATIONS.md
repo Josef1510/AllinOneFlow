@@ -236,6 +236,28 @@ Upstream base: VoiceStudio `main` (version 0.6.1)
 - `GUNCELLEME.md` rewritten with the real repository, the release/publish steps
   and the contact addresses.
 
+## Release workflow and first published release (2026-12-24)
+
+- `.github/workflows/electron-release.yml`: artifact and app names use the
+  `AllinOneFlow` product name; the release repository condition is
+  `Josef1510/AllinOneFlow`; the phone download steps are skipped when the
+  `phones_later` input is true; upstream store/Homebrew/docker/android-repo
+  dispatches were removed; the Tauri sunset step runs only when `SUNSET_TAG`
+  is set; the mac arm64 package leg runs on the native `macos-15` arm64 runner
+  (`macos-14` was retired on 2026-11-02).
+- arm64 builds: `scripts/build-omnivoice-tts.sh` and `electron/asr-bundle.mjs`
+  set explicit ARM compiler flags for darwin arm64 (`GGML_NATIVE=OFF`,
+  `GGML_CPU_ARM_ARCH=armv8.2-a+fp16+dotprod+i8mm`) so the GGUF runtime
+  cross-builds on `macos-15-intel`; `electron/scripts/stage-bundled-uv.mjs`
+  downloads the target-arch `uv` for macOS cross builds.
+- `electron/build/` (Info.plist, icons, dmg background, entitlements) is now
+  tracked in git; `electron/package.json` has a maintainer email that passes
+  the packaging contract; `electron/tests/windows-installer-smoke.ps1` uses the
+  `AllinOneFlow` names.
+- `v0.6.1` was published on 2026-12-24 from tag `v0.6.1` (run `51560502542`,
+  workflow_dispatch with `publish=true`, `allow_unsigned=true`,
+  `phones_later=true`).
+
 ## Verification performed for this fork
 
 See `VERIFICATION.md`.

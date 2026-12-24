@@ -52,6 +52,10 @@ Notlar:
   Güncelleme dosyası indirildikten sonra checksum ile doğrulanır.
 - Beta etiketi: `v1.0.1-beta.1` gibi bir etiket ön sürüm (prerelease) oluşturur
   ve `latest` olmaz.
+- macOS arm64 paketi GitHub'ın arm64 mac runner'ında derlenir. Bu runner'da
+  yoğunluk olursa iş "not acquired by Runner" hatasıyla düşebilir. Bu durumda
+  başarısız işi yeniden çalıştır (Re-run failed jobs); diğer paketler önbellekte
+  kalır.
 
 ## 3. Elle güncelleme (kaynak zip kullanıyorsan)
 
@@ -87,3 +91,14 @@ Bu çatalda yapılan tüm değişiklikler `MODIFICATIONS.md` dosyasında listeli
 
 Uygulama içindeki yıldız (GitHub) düğmesi ve kaynak bağlantıları
 `Josef1510/AllinOneFlow` deposuna gider. Bağış bölümü kaldırılmıştır.
+
+## 6. Yayınlanan sürüm
+
+- Sürüm: `v0.6.1` (en son sürüm, taslak değil)
+- Adres: https://github.com/Josef1510/AllinOneFlow/releases/latest
+- Yayın tarihi: 24 Aralık 2026
+- Paketler: Windows x64 ve ARM64 kurulum dosyaları, macOS Intel ve ARM64 DMG
+  ve ZIP dosyaları, Linux AppImage ve DEB dosyaları, güncelleme akış dosyaları
+  (`electron-stable-*.yml`) ve `SHA256SUMS.txt`.
+- Güncelleme akışı: `https://github.com/Josef1510/AllinOneFlow/releases/latest/download/electron-stable-win32-x64.yml`
+  adresi `v0.6.1` sürümüne yönlenir.

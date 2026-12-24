@@ -293,3 +293,26 @@ A fresh test backend on this PC ran the whole Avatar API:
 - Not verified: a real GitHub release on `Josef1510/AllinOneFlow` and a
   live automatic update download (the repo is not pushed yet); visual review
   of the Support/Home/setup screens.
+
+## Published release `v0.6.1` (2026-12-24)
+
+- Release workflow run `51560502542` (attempt 5, workflow_dispatch on `main`,
+  inputs `release_tag=v0.6.1`, `publish=true`, `allow_unsigned=true`,
+  `phones_later=true`) finished with conclusion `success` on 2026-12-24.
+  Attempts 1-4 failed only because the macOS arm64 job was not acquired by a
+  runner within the queue limit (GitHub macOS arm64 capacity).
+- `releases/latest` returns `v0.6.1`, `draft: false`, `prerelease: false`,
+  published 2026-12-24T11:38:01Z.
+- Release assets include `AllinOneFlow-0.6.1-win-x64.exe`,
+  `AllinOneFlow-0.6.1-win-arm64.exe`, `AllinOneFlow-0.6.1-mac-arm64.dmg`,
+  `AllinOneFlow-0.6.1-mac-x64.dmg`, `AllinOneFlow-0.6.1-mac-arm64.zip`,
+  `AllinOneFlow-0.6.1-mac-x64.zip`, `AllinOneFlow-0.6.1-linux-x64.AppImage`,
+  `AllinOneFlow-0.6.1-linux-x64.deb`, the feeds
+  `electron-stable-{win32-x64,win32-arm64,darwin-arm64-mac,darwin-x64-mac,linux-x64-linux}.yml`,
+  `SHA256SUMS.txt` and the store artifact manifests.
+- `https://github.com/Josef1510/AllinOneFlow/releases/latest/download/electron-stable-win32-x64.yml`
+  redirects to `v0.6.1` and returns HTTP 200 with `version: 0.6.1`.
+- Not verified: a live automatic update on an installed copy of the app
+  (no older installed version exists on this PC), the unsigned-installer
+  SmartScreen warning, launching the macOS arm64 build, and visual review of
+  the installer screens.
