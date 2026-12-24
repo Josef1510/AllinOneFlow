@@ -176,7 +176,7 @@ jobs:
             experimental: true
           # arm64 must run natively: the bundled CLI is frozen and executed
           # during packaging, which the Intel runner cannot cross-build.
-          - runner: macos-14
+          - runner: macos-15
             platform: darwin
             arch: arm64
             target: aarch64-apple-darwin
