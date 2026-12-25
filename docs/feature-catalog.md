@@ -47,6 +47,9 @@ Engine availability depends on installed models, hardware, and configured provid
 - audiocpp-dots — [Guide](engines/audio-cpp.md)
 - audiocpp-drama3 — [Guide](engines/audio-cpp.md)
 - CosyVoice 3 GGUF — [Vulkan setup](engines/cosyvoice-gguf.md)
+- **Piper (fast CPU voices)** — [Guide](engines/piper.md)
+- **Gemini TTS (Google AI Studio key)** — [Guide](engines/gemini-tts.md)
+- **OpenAI TTS (OpenAI API key)** — [Guide](engines/openai-tts.md)
 
 ## Transcription
 

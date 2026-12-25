@@ -26,7 +26,21 @@ complete local voice studio and removes every paid upsell and account wall:
 - **New identity.** Name, app id, window title, packaging names, UI strings and
   translations are rebranded to AllinOneFlow.
 
+## Download
+
+Get the latest installers from
+[GitHub Releases](https://github.com/Josef1510/AllinOneFlow/releases/latest):
+
+- Windows: `AllinOneFlow-0.6.1-win-x64.exe` (and `win-arm64.exe`)
+- macOS: `AllinOneFlow-0.6.1-mac-arm64.dmg` / `AllinOneFlow-0.6.1-mac-x64.dmg`
+- Linux: `AllinOneFlow-0.6.1-linux-x64.AppImage` / `AllinOneFlow-0.6.1-linux-x64.deb`
+
+Installed apps check for updates by themselves and install a new version when
+you close the app. Details: [GUNCELLEME.md](GUNCELLEME.md).
+
 ## Features
+
+Full feature and engine list: [docs/feature-catalog.md](docs/feature-catalog.md).
 
 | Area | What it does |
 | --- | --- |
@@ -95,8 +109,8 @@ Windows'ta çift tıklayarak başlatmak için: `BASLAT.cmd` · macOS/Linux: `sh 
 
 ## Repository links
 
-The links in this fork use the placeholder organization
-`github.com/allinoneflow`. If you publish this fork under another account or
-name, update `electron/src/shared/utils/contactLinks.js`, `package.json`,
+The links in this fork point to `github.com/Josef1510/AllinOneFlow`. If you
+publish this fork under another account or name, update
+`electron/src/shared/utils/contactLinks.js`, `package.json`,
 `electron/package.json`, `electron/electron-builder.config.mjs` and the URLs
 listed in [MODIFICATIONS.md](MODIFICATIONS.md).

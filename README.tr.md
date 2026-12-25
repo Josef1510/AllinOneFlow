@@ -29,7 +29,22 @@ kaldırır:
 - **Yeni kimlik.** İsim, uygulama kimliği (app id), pencere başlığı, paketleme
   adları, arayüz metinleri ve çeviriler AllinOneFlow olarak yeniden adlandırıldı.
 
+## İndirme
+
+En son kurulum dosyaları
+[GitHub Releases](https://github.com/Josef1510/AllinOneFlow/releases/latest)
+sayfasında:
+
+- Windows: `AllinOneFlow-0.6.1-win-x64.exe` (ve `win-arm64.exe`)
+- macOS: `AllinOneFlow-0.6.1-mac-arm64.dmg` / `AllinOneFlow-0.6.1-mac-x64.dmg`
+- Linux: `AllinOneFlow-0.6.1-linux-x64.AppImage` / `AllinOneFlow-0.6.1-linux-x64.deb`
+
+Kurulu uygulama güncellemeleri kendisi denetler ve uygulamayı kapatınca yeni
+sürümü kurar. Ayrıntı: [GUNCELLEME.md](GUNCELLEME.md).
+
 ## Özellikler
+
+Tüm özellikler ve motorlar: [docs/feature-catalog.md](docs/feature-catalog.md).
 
 | Alan | Ne yapar |
 | --- | --- |
@@ -89,8 +104,8 @@ ve [MODIFICATIONS.md](MODIFICATIONS.md).
 - Paketlenmiş `omnivoice/` Python paketi upstream yazarlarınca Apache-2.0 lisanslıdır.
 - T3 Code'dan uyarlanan Electron bileşenleri MIT bildirimini korur (`electron/T3CODE-LICENSE.txt`).
 
-Depo bağlantıları bu çatalda `github.com/allinoneflow` yer tutucu
-organizasyonunu kullanır. Başka bir hesap veya isimle yayınlarsan
+Bu çataldaki bağlantılar `github.com/Josef1510/AllinOneFlow` adresine gider.
+Başka bir hesap veya isimle yayınlarsan
 `electron/src/shared/utils/contactLinks.js`, `package.json`,
 `electron/package.json`, `electron/electron-builder.config.mjs` ve
 [MODIFICATIONS.md](MODIFICATIONS.md) içindeki adresleri güncelle.

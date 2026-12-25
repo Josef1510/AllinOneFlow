@@ -18,8 +18,7 @@ Upstream base: VoiceStudio `main` (version 0.6.1)
      `allinoneflow-electron`; description/homepage/author updated.
    - `pyproject.toml` description/authors updated; package name `omnivoice` and
      the AGPL-3.0-only license are unchanged.
-   - Repository/update URLs point to the placeholder organization
-     `github.com/Josef1510/AllinOneFlow`.
+   - Repository/update URLs point to `github.com/Josef1510/AllinOneFlow`.
    - New fork mark: `docs/logo-allinoneflow.svg`.
    - Compatibility identifiers are intentionally kept: Python package
      `omnivoice`, CLI binary `voicestudio`, environment variables
